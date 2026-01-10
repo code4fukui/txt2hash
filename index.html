@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>txt2hash</title>
+  <link rel="stylesheet" href="twstyle.css">
+</head>
+
+<body>
+  <div class="container mx-auto">
+    <h1 class="text-6xl">txt2hash</h1>
+    <p>text to hash by
+      <a href="https://github.com/code4fukui/SHA256" class="text-blue-600 font-mono">SHA256</a> and
+      <a href="https://github.com/code4fukui/BLAKE3" class="text-blue-600 font-mono">BLAKE3</a>
+      ESM module.</p>
+
+    <form>
+      <h2 class="text-xl mt-8">Input</h2>
+      <div class="flex encode-selector mt-2">
+        <input class="fancy-radio" type="radio" id="radio_in_utf8" name="input-encoding" value="utf-8" checked>
+        <label for="radio_in_utf8">utf-8</label>
+        <input class="fancy-radio" type="radio" id="radio_in_base64" name="input-encoding" value="base64">
+        <label for="radio_in_base64">base64</label>
+        <input class="fancy-radio" type="radio" id="radio_in_hex" name="input-encoding" value="hex">
+        <label for="radio_in_hex">hex</label>
+      </div>
+      <textarea class="mt-2" name="input" placeholder="Data to hash..." id="in_hash" cols="30" rows="8"></textarea>
+
+      <h2 class="text-xl mt-8">Output</h2>
+      <div class="flex encode-selector mt-2">
+        <input class="fancy-radio" type="radio" id="radio_out_hex" name="output-encoding" value="hex" checked>
+        <label for="radio_out_hex">hex</label>
+        <input class="fancy-radio" type="radio" id="radio_out_base64" name="output-encoding" value="base64">
+        <label for="radio_out_base64">base64</label>
+
+        <label for="bytes" class="ml-4">Bytes:</label>
+        <input readonly type="number" class="appearance-none border rounded w-20 py-1 px-2 text-gray-700 leading-tight"
+          value="32" id="in_out_bytes" min="0">
+      </div>
+      <br>
+      <div class="mt-2">SHA256:</div>
+      <input type="text" readonly class="mt-2" placeholder="Hash will be written here" id="output_hash_sha256">
+      <div class="mt-2">BLAKE3:</div>
+      <input type="text" readonly class="mt-2" placeholder="Hash will be written here" id="output_hash_blake3">
+    </form>
+
+    <div class="text-center text-sm text-gray-500 my-8">
+      <a
+        href="https://github.com/code4fukui/txt2hash/"
+        class="text-blue-600 hover:text-blue-800 hover:underline"
+      >
+        src on GitHub
+      </a>
+    </div>
+  </div>
+
+<script type="module">
+import { SHA256 } from "https://code4fukui.github.io/SHA256/SHA256.js";
+import { BLAKE3 } from "https://code4fukui.github.io/BLAKE3/BLAKE3.js";
+import { Base16 } from "https://code4fukui.github.io/Base16/Base16.js";
+import { Base64 } from "https://code4fukui.github.io/Base64/Base64.js";
+
+in_hash.onkeyup = in_hash.onchange = async () => {
+  const txt = in_hash.value;
+  const getBin = () => {
+    if (radio_in_utf8.checked) {
+      return new TextEncoder().encode(txt);
+    } else if (radio_in_base64.checked) {
+      return Base64.decode(txt);
+    } else if (radio_in_hex.checked) {
+      return Base16.decode(txt);
+    }
+  };
+  const bin = getBin();
+  const sha256 = await SHA256.digest(bin);
+  const blake3 = BLAKE3.digest(bin);
+
+  const setValue = (bin) => {
+    if (radio_out_hex.checked) {
+      return Base16.encode(bin);
+    } else if (radio_out_base64.checked) {
+      return Base64.encode(bin);
+    }
+  };
+  output_hash_sha256.value = setValue(sha256);
+  output_hash_blake3.value = setValue(blake3);
+};
+</script>
+
+</body>
+</html>
