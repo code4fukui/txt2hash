@@ -1,31 +1,28 @@
 # txt2hash
-日本語のREADMEはこちらです: [README.ja.md](README.ja.md)
 
-A simple web-based tool to convert text to SHA256 and BLAKE3 hashes.
+A Web/Code project by [Code for FUKUI](https://github.com/code4fukui).
 
-## Demo
-The demo is available at https://code4fukui.github.io/txt2hash/
+**Live demo**: https://code4fukui.github.io/txt2hash/
 
-## Features
-- Supports UTF-8, Base64, and Hex input encoding
-- Outputs SHA256 and BLAKE3 hashes in Hex and Base64 encoding
-- Adjustable output byte length
+## Technology Stack
 
-## Requirements
-None, the tool runs entirely in the browser.
+**Browser modules (ES imports):**
 
-## Usage
-1. Enter the text you want to hash in the "Input" text area.
-2. Select the input encoding (UTF-8, Base64, or Hex).
-3. Select the output encoding (Hex or Base64) and the desired number of output bytes.
-4. The SHA256 and BLAKE3 hashes will be displayed in the "Output" section.
+- [`SHA256.js`](https://code4fukui.github.io/SHA256/SHA256.js)
+- [`BLAKE3.js`](https://code4fukui.github.io/BLAKE3/BLAKE3.js)
+- [`Base16.js`](https://code4fukui.github.io/Base16/Base16.js)
+- [`Base64.js`](https://code4fukui.github.io/Base64/Base64.js)
 
-## Data / API
-This tool uses the following open-source libraries:
-- [SHA256](https://github.com/code4fukui/SHA256)
-- [BLAKE3](https://github.com/code4fukui/BLAKE3)
-- [Base16](https://github.com/code4fukui/Base16)
-- [Base64](https://github.com/code4fukui/Base64)
+
+## Installation & Setup
+
+No build step required. Clone the repository and open `index.html` in a browser,
+or visit the live demo at https://code4fukui.github.io/txt2hash/
+
+## Contributing
+
+Contributions are welcome. Please open an issue or pull request on GitHub.
 
 ## License
-This project is licensed under the [MIT License](LICENSE).
+
+MIT License. See [LICENSE](./LICENSE) for details.
